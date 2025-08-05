@@ -1,14 +1,8 @@
-import type { ContactItem } from '@/interfaces';
-
-import Contact from '../Contact';
 import { memo } from 'react';
 
-interface ContactListProps {
-  items: ContactItem[];
-  onDelete: (contactId: string) => void;
-}
+import Contact from '../Contact';
 
-const ContactList = memo(({ items, onDelete }: ContactListProps) => {
+const ContactList = memo(({ items, onDelete }) => {
   return (
     <div className='gap-4 flex flex-col flex-wrap'>
       {items.map((i) => (

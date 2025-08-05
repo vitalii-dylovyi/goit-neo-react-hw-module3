@@ -2,16 +2,15 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 
 import './App.css';
 import SearchBox from './components/SearchBox';
-import type { ContactItem } from './interfaces';
 import ContactList from './components/ContactList';
 import ContactForm from './components/ContactForm';
-import { ThemeProvider } from './providers/theme-provider';
 import { ModeToggle } from './components/mode-toggle';
+import { ThemeProvider } from './providers/theme-provider';
 
 const cotactsStorageKey = 'saved-contacts';
 
 function App() {
-  const [contacts, setContacts] = useState<ContactItem[]>(() => {
+  const [contacts, setContacts] = useState(() => {
     const savedContacts = window.localStorage.getItem(cotactsStorageKey);
     if (savedContacts !== null) {
       return JSON.parse(savedContacts);
@@ -23,14 +22,14 @@ function App() {
       { id: 'id-4', name: 'Annie Copeland', number: '227-91-26' },
     ];
   });
-  const [filter, setFilter] = useState<string>('');
+  const [filter, setFilter] = useState('');
   const deferredFilter = useDeferredValue(filter);
 
-  const addContact = (newContact: ContactItem) => {
+  const addContact = (newContact) => {
     setContacts((prev) => [...prev, newContact]);
   };
 
-  const removeContact = (contactId: string) => {
+  const removeContact = (contactId) => {
     setContacts((prev) => prev.filter((contact) => contact.id !== contactId));
   };
 

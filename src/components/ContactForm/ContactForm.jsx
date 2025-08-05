@@ -1,36 +1,26 @@
 import * as Yup from 'yup';
 import { useId } from 'react';
 import { nanoid } from 'nanoid';
-import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from 'formik';
+import { ErrorMessage, Field, Form, Formik } from 'formik';
 
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
-import type { ContactItem } from '@/interfaces';
 
 const ContactSchema = Yup.object().shape({
   name: Yup.string().min(3, 'Too Short!').max(50, 'Too Long!').required('Required'),
   number: Yup.string().min(3, 'Too Short!').max(50, 'Too Long!').required('Required'),
 });
 
-const initialValues: ContactPayload = {
+const initialValues = {
   name: '',
   number: '',
 };
 
-type ContactPayload = Omit<ContactItem, 'id'>;
-
-interface ContactFormProps {
-  onAdd: (contact: ContactItem) => void;
-}
-
-const ContactForm = ({ onAdd }: ContactFormProps) => {
+const ContactForm = ({ onAdd }) => {
   const nameFieldId = useId();
   const numberFieldId = useId();
 
-  const handleSubmit = (
-    values: ContactPayload,
-    actions: FormikHelpers<ContactPayload>
-  ) => {
+  const handleSubmit = (values, actions) => {
     onAdd({ ...values, id: nanoid() });
     actions.resetForm();
   };
